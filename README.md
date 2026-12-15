@@ -1,10 +1,47 @@
-[https://scent-match-team12.vercel.app](https://scent-match-team12.vercel.app)
-
 # SCENT MATCH
 
 ### Personalized Perfume Recommendation System · Team 12
 
-사용자가 알고 있는 향수와 0–10점 평점을 입력하면 취향에 맞는 향수를 최대 5개 추천하는 머신러닝 프로젝트입니다. 향수의 노트·어코드를 이용한 콘텐츠 기반 필터링과 사용자 평점 기반 행렬 분해를 결합하고, 사용자가 선택한 향 조건으로 결과를 제한합니다.
+**[Live demo → scent-match-team12.vercel.app](https://scent-match-team12.vercel.app)**
+
+알고 있는 향수에 0–10점을 매기면, 취향에 맞는 새 향수를 최대 5개 추천해 주는 머신러닝 웹 서비스입니다. 노트·어코드 기반 콘텐츠 필터링과 사용자 평점 기반 행렬 분해(MF)를 결합한 Hybrid 모델을 사용하고, 선택한 향 계열로 결과를 제한합니다.
+
+| 항목 | 내용 |
+|---|---|
+| 모델 | Content-based(25%) + Matrix Factorization(75%) Hybrid, 신규 사용자용 Ridge fold-in |
+| 데이터 | Fragrantica 24,063개 향수, Atrafshan 사용자 평점, Basenotes 외부 평가 |
+| 스택 | Python · FastAPI · React · TypeScript · Vite · Vercel |
+| 팀 | 3명 (아래 역할 참고) |
+
+## 서비스 화면
+
+| 1. 시작 | 2. 아는 향수에 평점 입력 |
+|---|---|
+| ![시작 화면](docs/screenshots/01-landing.png) | ![향수 검색과 평점 입력](docs/screenshots/02-rate-perfumes.png) |
+
+| 3. 향 계열 선택 | 4. 추천 결과 (Top 5) |
+|---|---|
+| ![향 계열 선택](docs/screenshots/03-scent-family.png) | ![추천 결과](docs/screenshots/04-recommendations.png) |
+
+## 팀과 역할
+
+| 팀원 | 역할 |
+|---|---|
+| 김동은 | 데이터셋 조사, 프로젝트 검토 및 발표 |
+| 박찬민 | 데이터셋 조사, EDA, 결과 시각화와 발표 자료 제작 |
+| 이호찬 | 데이터 전처리, 머신러닝 모델 구현, 웹 서비스 개발 |
+
+### 이호찬이 한 일
+
+저장소 커밋 이력(전체 커밋 중 대부분이 이호찬 계정)에 근거한 내용입니다.
+
+- 저장소 초기 구성과 SCENT MATCH V1 소스 정리
+- Content·MF·Hybrid 모델과 Frozen V1 런타임(독립 실행 로더, 합성 데모 모드) 구현
+- FastAPI 백엔드와 React 프론트엔드: 향수·노트 검색, 무작위 향수 탐색, 추천 카드 UI와 Match score 안내 개선
+- macOS/Windows 설치·실행 스크립트와 Vercel 배포, 라이브 링크 연결
+- 최종 발표 자료와 근거 자료 정리
+
+> TODO(이호찬 확인): 위 항목 중 직접 하지 않은 것은 삭제하고, 수치(예: 배포 후 개선 사항, 담당한 실험)를 보강해 주세요.
 
 ## 프로젝트 목표
 
@@ -110,14 +147,6 @@ sh deployment/final_v1/run-macos.sh start
 웹은 `http://127.0.0.1:5177`, API는 `http://127.0.0.1:8004`에서 실행됩니다. 종료는 실행한 터미널에서 Ctrl+C를 누릅니다. 최초 설치에는 네트워크가 필요합니다.
 
 Windows 명령과 자세한 실행 안내는 [런타임 가이드](deployment/final_v1/README.md)를 참고하세요. 실제 Windows 실행은 별도 확인이 필요합니다. 모델 자산이 없는 상태에서 원본 데이터 없이 연구 전체를 재학습하는 절차까지 제공하는 것은 아닙니다.
-
-## 팀
-
-| 팀원 | 역할 |
-|---|---|
-| 김동은 | 데이터셋 조사, 프로젝트 검토 및 발표 |
-| 박찬민 | 데이터셋 조사, EDA, 결과 시각화와 발표 자료 제작 |
-| 이호찬 | 데이터 전처리, 머신러닝 모델 구현, 웹 서비스 개발 |
 
 ## 참고자료
 
